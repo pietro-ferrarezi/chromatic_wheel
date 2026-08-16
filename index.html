@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="bg-bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Círculo Cromático — Gerador de Paletas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Círculo Cromático</h1>
+    <p class="subtitle">Clique ou arraste no círculo, escolha um método e gere sua paleta.</p>
+  </header>
+
+  <main class="layout">
+    <!-- Coluna do círculo -->
+    <section class="wheel-panel">
+      <div class="wheel-wrap">
+        <canvas id="wheel" width="420" height="420" aria-label="Círculo cromático interativo"></canvas>
+        <canvas id="markers" width="420" height="420" class="markers-layer"></canvas>
+      </div>
+
+      <div class="control">
+        <label for="lightness">Luminosidade <span id="lightnessVal">50%</span></label>
+        <input type="range" id="lightness" min="15" max="85" value="50" />
+      </div>
+    </section>
+
+    <!-- Coluna de controles e paleta -->
+    <section class="side-panel">
+      <div class="control">
+        <label for="method">Método de harmonia</label>
+        <select id="method">
+          <option value="complementary">Complementar</option>
+          <option value="analogous" selected>Análoga</option>
+          <option value="triadic">Tríade</option>
+          <option value="tetradic">Tétrade (quadrado)</option>
+          <option value="split">Complementar dividida</option>
+          <option value="monochromatic">Monocromática</option>
+        </select>
+      </div>
+
+      <div class="base-color">
+        <span class="base-swatch" id="baseSwatch"></span>
+        <div class="base-info">
+          <strong>Cor base</strong>
+          <code id="baseHex">#000000</code>
+        </div>
+      </div>
+
+      <h2 class="palette-title">Paleta gerada</h2>
+      <div class="palette" id="palette"></div>
+
+      <button class="random-btn" id="randomBtn" type="button">Cor aleatória</button>
+      <p class="hint">Dica: clique em qualquer cor da paleta para copiar o código HEX.</p>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
